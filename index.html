@@ -93,6 +93,26 @@ a:hover .ph,.ph:hover{filter:none}
 .card.more{justify-content:space-between;background:var(--red);color:var(--black);padding:16px;border:0;min-height:240px}
 .card.more .disp{font-size:clamp(26px,2.6vw,40px)}
 
+/* youtube */
+.yt .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:24px}
+.yt .head h2{color:var(--red)}
+.ytg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+.ytc{display:grid;gap:12px;text-decoration:none;align-content:start}
+.ytc .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#222}
+.ytc .th img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.ytc .play{position:absolute;left:14px;bottom:14px;width:64px;height:44px;background:var(--red);display:grid;place-items:center}
+.ytc .play::after{content:"";border-left:16px solid var(--black);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.ytc .st{position:absolute;right:10px;top:10px;background:var(--black);color:var(--white);padding:4px 8px}
+.ytc h3{font-size:clamp(20px,2.2vw,30px);font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:1}
+.ytc.sm h3{font-size:20px}
+.ytc p{margin:0;font-size:15px}
+.ytc .go{color:var(--red)}
+.ytc:hover h3{color:var(--red)}
+.ytside{display:grid;gap:28px;align-content:start}
+.chan{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:var(--black);color:var(--white);padding:20px;text-decoration:none;min-height:200px}
+.chan .disp{font-size:clamp(24px,2.4vw,34px);color:var(--red)}
+@media(max-width:900px){.ytg{grid-template-columns:minmax(0,1fr)}}
+
 /* gig list */
 .gigs{list-style:none;margin:24px 0 0;padding:0;border-top:1.5px solid var(--ink)}
 .gig{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.4fr) minmax(0,1.6fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
@@ -164,7 +184,7 @@ footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><img src="img/potential-logo.png" alt="" width="34" height="34"><b>POTENTIAL<span>&#174;</span></b></a>
   <nav class="lab" aria-label="Navigasi utama">
-    <a href="#tentang">Tentang</a><a href="#liputan">Liputan</a><a href="#gig">Gig</a><a href="#zine">Zine</a><a href="#kontak">Kontak</a>
+    <a href="#tentang">Tentang</a><a href="#liputan">Liputan</a><a href="#youtube">YouTube</a><a href="#gig">Gig</a><a href="#zine">Zine</a><a href="#kontak">Kontak</a>
   </nav>
 </div></header>
 
@@ -228,6 +248,39 @@ footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
   </div>
 </section>
 
+<section class="band yt" id="youtube">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="disp">Tonton di<br>YouTube</h2>
+      <a class="btn" href="https://www.youtube.com/@potentialjakarta">Kanal @potentialjakarta</a>
+    </div>
+    <div class="ytg">
+      <a class="ytc" href="https://www.youtube.com/@potentialjakarta/videos">
+        <div class="th"><img class="ph" src="img/2026-11-20_dottland-out-now_DgXdk3nBUjv.jpg" alt="Thumbnail video Dottland live di Lawless Inferno"><span class="play" aria-hidden="true"></span><span class="st lab">Sudah tayang</span></div>
+        <div class="lab">Live session &#183; 25.10.2026 &#183; Eastern Promise</div>
+        <h3>Dottland, live di Lawless Inferno: Horror Season</h3>
+        <p>Lawless Inferno: Horror Season dari Lawless Jakarta mengumpulkan enam band dalam satu malam di Eastern Promise. Dottland salah satunya, dan rekaman satu lagu penuh dari set mereka sekarang bisa ditonton di kanal YouTube Potential.</p>
+        <p class="note">Thumbnail: @weteerbreh</p>
+        <span class="lab go">Tonton di YouTube &#8599;</span>
+      </a>
+      <div class="ytside">
+        <a class="ytc sm" href="https://www.youtube.com/@potentialjakarta">
+          <div class="th"><img class="ph" src="img/2026-11-20_kelelawar-malam-lawless-inferno_DgPhcd_BmCM.jpg" alt="Kelelawar Malam tampil di Lawless Inferno"><span class="play" aria-hidden="true"></span><span class="st lab">Segera</span></div>
+          <div class="lab">Live report &#183; Lawless Inferno</div>
+          <h3>Live report resmi Lawless Inferno: Horror Season</h3>
+          <p>Kelelawar Malam, Negatifa, Bodies Indoors, Dottland, Ordinari, dan Pure Wrath dalam satu malam. Laporan lengkapnya sedang disiapkan untuk YouTube.</p>
+          <span class="lab go">Ikuti kanalnya &#8599;</span>
+        </a>
+        <a class="chan" href="https://www.youtube.com/@potentialjakarta">
+          <span class="lab">Semua video</span>
+          <span class="disp">Rekaman live, satu lagu satu band &#8599;</span>
+        </a>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
 <section class="band" id="gig">
   <div class="wrap">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
@@ -242,17 +295,17 @@ footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 <section class="band zine" id="zine">
   <div class="wrap">
     <div class="disp mz fit" aria-hidden="true">ZINE 001</div>
-    <img class="zprev" src="img/zine-001.png" alt="Pratinjau 12 halaman Zine 001 Potential Jakarta: sampul, daftar isi, Siapa Kami, Lawless Inferno, Melodi, Hernoise dan Dynamite, Putar Ini, Punya rilisan baru">
+    <img class="zprev" src="img/zine-001.png" alt="Pratinjau halaman Zine 001 Potential Jakarta: sampul, daftar isi, Siapa Kami, Lawless Inferno, Melodi, Hernoise dan Dynamite, Putar Ini, Punya rilisan baru">
     <div class="wrap2">
       <div>
         <div class="lab" style="margin-bottom:10px">Cetak</div>
-        <p>Zine 001 Potential Jakarta, edisi Okt &#8211; Nov 2026: 12 halaman A5 berisi liputan gig, foto, dan playlist. Dibuat untuk dibaca di sela band, difotokopi, lalu dioper ke orang berikutnya.</p>
+        <p>Zine 001 Potential Jakarta, edisi Okt &#8211; Nov 2026: 16 halaman A5 berisi liputan gig, foto, playlist, dan rubrik Potential TV. Dibuat untuk dibaca di sela band, difotokopi, lalu dioper ke orang berikutnya.</p>
         <p class="note" style="color:#b9bbbd">Tanggal terbit dan cara mendapatkannya menyusul.</p>
       </div>
       <div>
         <div class="lab" style="margin-bottom:10px">Isi</div>
         <ol>
-          <li>Kata Pengantar</li><li>Siapa Kami</li><li>Lawless Inferno</li><li>Melodi Showcase</li><li>Hernoise</li><li>Dynamite</li><li>Putar Ini</li><li>Kirim Rilisanmu</li>
+          <li>Kata Pengantar</li><li>Siapa Kami</li><li>Lawless Inferno</li><li>Melodi Showcase</li><li>Hernoise</li><li>Dynamite</li><li>Putar Ini</li><li>Watch: Potential TV</li><li>Kirim Rilisanmu</li>
         </ol>
       </div>
       <div style="display:flex;flex-direction:column;justify-content:space-between;gap:20px">
@@ -272,7 +325,7 @@ footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       <div class="links lab">
         <a href="https://www.instagram.com/potentialjakarta/"><span>Instagram</span><span>@potentialjakarta &#8599;</span></a>
         <a href="https://linkin.bio/potentialclub"><span>Semua tautan</span><span>linkin.bio/potentialclub &#8599;</span></a>
-        <div><span>YouTube</span><span>Potential Jakarta</span></div>
+        <a href="https://www.youtube.com/@potentialjakarta"><span>YouTube</span><span>@potentialjakarta &#8599;</span></a>
       </div>
     </div>
     <form id="form" novalidate>
