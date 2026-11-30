@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Potential Jakarta</title>
+<link rel="icon" href="img/potential-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an editorial music magazine cover, loud but exact (from the person's references)
+   IDEA the cover and inside spreads of a music magazine: masthead word, cover photo, columns and rows
+   PICTURE real gig photos from @potentialjakarta, in monochrome under a fine column grid, the masthead crossing them
+   COLOUR pale concrete grey ground, signal red-orange, black; bands alternate grey, red, black
+   TYPE Archivo expanded 900 uppercase for display, Archivo for text, one Instrument Serif italic numeral
+   LAYOUT laptop: masthead across, then labels | photo | text in three columns; phone: masthead, photo, text */
+:root{--grey:#d7dadb;--red:#e63a12;--black:#0e0e0e;--white:#f3f3f1;--bg:var(--grey);--ink:var(--black);--mute:#4a4d4f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151617;--ink:#ecedeb;--mute:#a2a5a7;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151617;--ink:#ecedeb;--mute:#a2a5a7;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.disp{font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.9;letter-spacing:-.03em;margin:0}
+h2.disp{font-size:clamp(36px,5.4vw,72px)}
+h3{font-weight:800;font-stretch:110%;text-transform:uppercase;font-size:17px;line-height:1.15;margin:0}
+p{margin:0 0 1em;max-width:62ch}
+.lab{font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:13px;line-height:1.2;letter-spacing:.01em}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.note{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:46px;padding:0 18px;background:var(--red);color:var(--black);text-decoration:none;font:800 13px Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;border:0;cursor:pointer}
+.btn::after{content:"\2197";font-size:16px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.ph{filter:grayscale(1) contrast(1.15);transition:filter .35s}
+a:hover .ph,.ph:hover{filter:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:12px max(4vw,16px)}
+.top .logo{font-weight:900;font-stretch:125%;font-size:18px;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.top .logo span{color:var(--red)}
+.top .logo{display:inline-flex;align-items:center;gap:10px}
+.top .logo img{width:34px;height:34px}
+.flogo{width:72px;height:72px}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.top nav a{text-decoration:none;padding:6px 0}
+.top nav a:hover{color:var(--red)}
+
+/* hero */
+.hero{padding-top:clamp(16px,2vw,28px);padding-bottom:0}
+.fit{display:inline-block;vertical-align:top}
+.mast{color:var(--red);white-space:nowrap;position:relative;z-index:1;font-size:120px}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(16px,2.4vw,36px);margin-top:calc(-1 * clamp(10px,2vw,30px))}
+.cover .l,.cover .r{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(40px,4vw,64px) 0 28px}
+.big{font-size:clamp(64px,8vw,120px);line-height:.8;color:var(--red)}
+.photo{position:relative;min-height:clamp(420px,46vw,640px);overflow:hidden;background:#222;margin:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.photo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),rgba(255,255,255,.28) calc(12.5% - 1px) 12.5%);pointer-events:none}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;z-index:2;display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.cover h1{font-size:clamp(30px,3.3vw,48px);color:var(--red)}
+.cover .intro{font-size:15px;font-weight:600;max-width:34ch}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* about */
+.about{background:var(--red);color:var(--black)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about .stmt{font-size:clamp(26px,3.2vw,44px);line-height:1;margin:14px 0 28px}
+.about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px;border-top:1.5px solid var(--black);padding-top:16px}
+.about .cols p{font-size:15px;margin:6px 0 0}
+.about .shot{position:relative;min-height:420px;margin:0}
+.about .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.about .shot .serif{position:absolute;right:14px;top:6px;font-size:clamp(56px,7vw,96px);color:#fff;line-height:1}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px}
+
+/* coverage grid */
+.news{background:var(--black);color:var(--white)}
+.news .head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;border-bottom:1px solid #3a3a3a;padding-bottom:18px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.card{display:flex;flex-direction:column;text-decoration:none;border-top:1px solid #555;padding-top:10px}
+.card h3{font-size:14px;min-height:2.4em}
+.card .meta{font-size:13px;color:#b9bbbd;margin:4px 0 10px;min-height:2.6em}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im .d{position:absolute;right:8px;bottom:8px;background:var(--black);padding:3px 6px}
+.card .cr{font-size:13px;color:#b9bbbd;margin-top:8px}
+.card:hover h3{color:var(--red)}
+.card.more{justify-content:space-between;background:var(--red);color:var(--black);padding:16px;border:0;min-height:240px}
+.card.more .disp{font-size:clamp(26px,2.6vw,40px)}
+
+/* gig list */
+.gigs{list-style:none;margin:24px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.gig{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.4fr) minmax(0,1.6fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.gig .dt{font-size:clamp(30px,3.4vw,46px);color:var(--red);white-space:nowrap}
+.gig .dt small{display:block;font-size:13px;color:var(--ink);margin-top:6px}
+.gig h3{font-size:clamp(20px,2vw,26px);font-weight:900;font-stretch:125%;letter-spacing:-.02em}
+.gig .v{font-size:15px;margin-top:6px;color:var(--mute)}
+.gig .lu{font-size:15px}
+.gig .lu b{display:block;margin-bottom:4px}
+
+/* zine */
+.zine{background:var(--black);color:var(--white);overflow:hidden}
+.zine .mz{color:var(--red);white-space:nowrap;font-size:120px}
+.zine .wrap2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px;border-top:1px solid #3a3a3a;padding-top:20px}
+.zine ol{margin:0;padding-left:1.4em;font-weight:700;font-stretch:110%;text-transform:uppercase;font-size:15px}
+.zine ol li{padding:5px 0;border-bottom:1px solid #2c2c2c}
+.zprev{width:100%;margin-top:24px}
+.zine .tag{font-size:clamp(26px,2.8vw,38px);line-height:1;color:var(--white)}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.contact h2{color:var(--red)}
+.mail{font-weight:900;font-stretch:110%;font-size:clamp(18px,2.2vw,28px);overflow-wrap:anywhere;text-decoration:none;border-bottom:3px solid var(--red)}
+.links{display:grid;margin-top:26px;border-top:1.5px solid var(--ink)}
+.links>*{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent);text-decoration:none}
+form{display:grid;gap:14px;align-content:start}
+label{display:grid;gap:6px}
+input,select,textarea{font:16px Archivo,sans-serif;padding:10px 0;min-height:44px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;width:100%}
+select option{color:#000}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--red);box-shadow:0 1.5px 0 var(--red)}
+.out{display:none;background:var(--ink);color:var(--bg);padding:14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.out.on{display:block}
+
+footer{background:var(--red);color:var(--black);padding-bottom:20px}
+footer .mf{white-space:nowrap;font-size:120px}
+footer .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1.5px solid var(--black);padding-top:14px;margin-top:16px}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+.cover{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.cover .l{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:end;padding:28px 0 18px}
+.cover .l .big{display:none}
+.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.zine .wrap2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gig{grid-template-columns:minmax(110px,.6fr) minmax(0,1.6fr)}
+.gig .lu{grid-column:2}
+}
+@media(max-width:600px){
+.cover{grid-template-columns:minmax(0,1fr);margin-top:-4px}
+.cover .l{padding-top:18px}
+.photo{min-height:min(118vw,520px)}
+.cover .r{padding-top:22px}
+.grid{gap:24px 12px}
+.card h3{font-size:13px}
+.zine .wrap2{grid-template-columns:minmax(0,1fr)}
+.gig{grid-template-columns:minmax(0,1fr)}
+.gig .lu{grid-column:auto}
+.about .shot{min-height:360px}
+.news .head .lab{display:none}
+.card.more .disp{font-size:21px}
+.card.more{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><img src="img/potential-logo.png" alt="" width="34" height="34"><b>POTENTIAL<span>&#174;</span></b></a>
+  <nav class="lab" aria-label="Navigasi utama">
+    <a href="#tentang">Tentang</a><a href="#liputan">Liputan</a><a href="#gig">Gig</a><a href="#zine">Zine</a><a href="#kontak">Kontak</a>
+  </nav>
+</div></header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="disp mast fit" aria-hidden="true">POTENTIAL</div>
+    <div class="cover">
+      <div class="l">
+        <div>
+          <img src="img/potential-logo.png" alt="Logo Potential" width="64" height="64" style="margin-bottom:16px">
+          <div class="lab">Music discovery<br>platform</div>
+          <div class="lab" style="margin-top:14px">Jakarta,<br>Indonesia</div>
+        </div>
+        <div class="disp big"><span class="serif">&#8217;</span>26</div>
+        <div class="lab">Live report<br>Soundtrack of the day<br>Zine 001</div>
+      </div>
+      <figure class="photo">
+        <img class="ph" src="img/2026-10-26_lawless-inferno-recap_De9S88kAVk5.jpg" alt="Vokalis di panggung Lawless Inferno: Horror Season, tangan terangkat di depan backdrop Lawless Inferno">
+        <figcaption class="cap lab"><span>Lawless Inferno, 25.10.2026</span><span>Foto: @pukultigasore</span></figcaption>
+      </figure>
+      <div class="r">
+        <h1 class="disp">Dengar dulu, baru <span class="serif">percaya.</span></h1>
+        <div>
+          <p class="intro">Kami mencari, merekam, dan membagikan musik dari skena Jakarta: band yang baru naik, gig yang penuh keringat, dan rilisan yang layak kamu dengar hari ini.</p>
+          <div class="row">
+            <a class="btn" href="#liputan">Liputan terbaru</a>
+            <a class="btn ghost" href="https://www.instagram.com/potentialjakarta/">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="tentang">
+  <div class="wrap">
+    <div>
+      <div class="lab">Tentang</div>
+      <p class="disp stmt">Platform penemuan musik dari Jakarta. Kami datang ke gig supaya kamu tahu siapa yang harus didengar berikutnya.</p>
+      <div class="cols">
+        <div><h3>Live report</h3><p>Foto "postcard" dari panggung, recap, dan aftermovie dari gig di Jakarta.</p></div>
+        <div><h3>Kanal YouTube</h3><p>Rekaman live lengkap per lagu di kanal YouTube Potential Jakarta.</p></div>
+        <div><h3>Soundtrack of the day</h3><p>Satu rilisan pilihan, dari hardcore sampai dub. Punya rilisan baru? Kirim ke kami.</p></div>
+      </div>
+      <div class="facts lab"><span>@potentialjakarta</span><span>Arsip highlight 2024, 2025, 2026</span></div>
+    </div>
+    <figure class="shot">
+      <img class="ph" src="img/2026-10-22_dynamite-rossi-fatmawati_De02RDUPOj0.jpg" alt="Vokalis Dynamite bernyanyi, penonton ikut berteriak di Rossi Fatmawati">
+      <span class="serif">hc.</span>
+    </figure>
+  </div>
+</section>
+
+<section class="band news" id="liputan">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="disp">Liputan<br>terbaru</h2>
+      <div class="lab" style="text-align:right">Dari feed<br>@potentialjakarta</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="gig">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
+      <h2 class="disp">Gig yang<br>kami liput</h2>
+      <div class="lab" style="color:var(--mute)">Okt &#8211; Nov 2026</div>
+    </div>
+    <ul class="gigs" id="gigs"></ul>
+    <p class="note" style="margin-top:14px">Disusun dari caption Instagram Potential. Jadwal acara mendatang belum ada; tambahkan begitu diumumkan.</p>
+  </div>
+</section>
+
+<section class="band zine" id="zine">
+  <div class="wrap">
+    <div class="disp mz fit" aria-hidden="true">ZINE 001</div>
+    <img class="zprev" src="img/zine-001.png" alt="Pratinjau 12 halaman Zine 001 Potential Jakarta: sampul, daftar isi, Siapa Kami, Lawless Inferno, Melodi, Hernoise dan Dynamite, Putar Ini, Punya rilisan baru">
+    <div class="wrap2">
+      <div>
+        <div class="lab" style="margin-bottom:10px">Cetak</div>
+        <p>Zine 001 Potential Jakarta, edisi Okt &#8211; Nov 2026: 12 halaman A5 berisi liputan gig, foto, dan playlist. Dibuat untuk dibaca di sela band, difotokopi, lalu dioper ke orang berikutnya.</p>
+        <p class="note" style="color:#b9bbbd">Tanggal terbit dan cara mendapatkannya menyusul.</p>
+      </div>
+      <div>
+        <div class="lab" style="margin-bottom:10px">Isi</div>
+        <ol>
+          <li>Kata Pengantar</li><li>Siapa Kami</li><li>Lawless Inferno</li><li>Melodi Showcase</li><li>Hernoise</li><li>Dynamite</li><li>Putar Ini</li><li>Kirim Rilisanmu</li>
+        </ol>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+        <p class="disp tag">Baca. Fotokopi. Sebarkan.</p>
+        <div><a class="btn" href="#kontak">Kirim karya</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontak">
+  <div class="wrap">
+    <div>
+      <div class="lab">Kontak</div>
+      <h2 class="disp" style="margin:12px 0 22px">Punya rilisan baru? Kirim.</h2>
+      <a class="mail" href="mailto:potentialclub88@gmail.com">potentialclub88@gmail.com</a>
+      <div class="links lab">
+        <a href="https://www.instagram.com/potentialjakarta/"><span>Instagram</span><span>@potentialjakarta &#8599;</span></a>
+        <a href="https://linkin.bio/potentialclub"><span>Semua tautan</span><span>linkin.bio/potentialclub &#8599;</span></a>
+        <div><span>YouTube</span><span>Potential Jakarta</span></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <p style="margin:0 0 6px">Isi singkat di sini. Pesannya disusun rapi, tinggal salin dan kirim lewat email atau DM Instagram.</p>
+      <label for="nama"><span class="lab">Nama / nama band</span>
+        <input id="nama" name="nama" autocomplete="name" placeholder="mis. Band Kamu">
+      </label>
+      <label for="tipe"><span class="lab">Keperluan</span>
+        <select id="tipe" name="tipe">
+          <option>Kirim rilisan baru</option>
+          <option>Minta gig diliput</option>
+          <option>Kirim karya untuk zine</option>
+          <option>Kolaborasi</option>
+        </select>
+      </label>
+      <label for="link"><span class="lab">Link (Spotify, Bandcamp, YouTube)</span>
+        <input id="link" name="link" inputmode="url" placeholder="https://">
+      </label>
+      <label for="pesan"><span class="lab">Pesan</span>
+        <textarea id="pesan" name="pesan" placeholder="Judul rilisan, tanggal, cerita singkat"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn" type="submit" id="kirim">Susun pesan</button>
+        <button class="btn ghost" type="button" id="salin" hidden>Salin</button>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="disp mf fit" aria-hidden="true">POTENTIAL&#174;</div>
+    <div class="fr lab" style="align-items:center">
+      <span style="display:inline-flex;align-items:center;gap:14px"><img class="flogo" src="img/potential-logo.png" alt="Logo Potential">Music discovery platform, Jakarta</span>
+      <a href="https://www.instagram.com/potentialjakarta/">@potentialjakarta</a>
+      <span>Foto milik Potential Jakarta dan fotografer yang dikredit</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IG='https://www.instagram.com/p/';
+
+/* fit mastheads to their column width */
+const fits=[...document.querySelectorAll('.fit')];
+const fit=()=>{for(const el of fits){el.style.fontSize='100px';const w=el.parentElement.clientWidth,s=el.scrollWidth;if(s)el.style.fontSize=(100*w/s*0.995)+'px'}};
+const roF=new ResizeObserver(fit);roF.observe(document.body);
+if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit)}
+setTimeout(fit,600);setTimeout(fit,2000);
+
+/* coverage cards: from the Instagram feed, with credits from captions */
+const posts=[
+  {f:'2026-11-28_ordinari-2026_DgTrqoMFDkB.jpg',c:'DgTrqoMFDkB',t:'Ordinari 2026',m:'Potret band',d:'28.11',cr:'Foto: @weteerbreh',a:'Personel band Ordinari'},
+  {f:'2026-11-26_sunne-melodi-showcase_DgOqjidlEDo.jpg',c:'DgOqjidlEDo',t:'Sunne di Melodi Showcase',m:'Peers M Bloc Space, Jakarta Selatan',d:'22.11',cr:'Foto: @prayogaraja__',a:'Sunne tampil di panggung bercahaya hijau, lensa fisheye'},
+  {f:'2026-11-26_ordinari-melodi-showcase_DgU_sm4lFgs.jpg',c:'DgU_sm4lFgs',t:'Ordinari di Melodi Showcase',m:'Peers M Bloc Space, Jakarta Selatan',d:'22.11',cr:'Foto: @izziferzian',a:'Ordinari tampil di Melodi Showcase'},
+  {f:'2026-11-26_hernoise-recap_DgNYn1ABzmR.jpg',c:'DgNYn1ABzmR',t:'Hernoise: recap',m:'Suwara Lokal x Lithium Rooftop',d:'15.11',cr:'Foto & edit: @prayogaraja__',a:'Gitaris dengan gitar putih di panggung Hernoise'},
+  {f:'2026-11-24_high-therapy-rejection_DgO7vazhZjQ.jpg',c:'DgO7vazhZjQ',t:'High Therapy: Rejection',m:'Soundtrack of the day, dub dari Tangerang',d:'24.11',cr:'Dari feed Potential',a:'Cover reel High Therapy, Rejection'},
+  {f:'2026-11-20_dottland-lawless-inferno_DgUx_fThy-Y.jpg',c:'DgUx_fThy-Y',t:'Dottland di Lawless Inferno',m:'Eastern Promise. Full track di YouTube',d:'25.10',cr:'Thumbnail: @weteerbreh',a:'Dottland tampil di Lawless Inferno'},
+  {f:'2026-11-20_kelelawar-malam-lawless-inferno_DgPhcd_BmCM.jpg',c:'DgPhcd_BmCM',t:'Kelelawar Malam di Lawless Inferno',m:'Horror Season, Eastern Promise',d:'25.10',cr:'Film: @izziferzian, @pukultigasore, dkk.',a:'Kelelawar Malam tampil di Lawless Inferno'}
+];
+document.getElementById('grid').innerHTML=posts.map(p=>`<a class="card" href="${IG}${esc(p.c)}/"><h3>${esc(p.t)}</h3><div class="meta">${esc(p.m)}</div><div class="im"><img class="ph" loading="lazy" src="img/${esc(p.f)}" alt="${esc(p.a)}"><span class="d lab">${esc(p.d)}</span></div><div class="cr">${esc(p.cr)}</div></a>`).join('')
+ +`<a class="card more" href="https://www.instagram.com/potentialjakarta/"><span class="lab">Lebih banyak</span><span class="disp">Semua liputan di Instagram &#8599;</span></a>`;
+
+/* gigs covered, from captions */
+const gigs=[
+  {d:'22.11',y:'Minggu, 2026',t:'Melodi Showcase',v:'Peers M Bloc Space, Jakarta Selatan',h:'Band yang diliput',l:'Ordinari, Sunne'},
+  {d:'15.11',y:'Minggu, 2026',t:'Hernoise',v:'Suwara Lokal x Lithium Rooftop',h:'Line-up',l:'Mad Max, After Hours, Not Your Wife, Havva'},
+  {d:'25.10',y:'Minggu, 2026',t:'Lawless Inferno: Horror Season',v:'Eastern Promise. Lawless Jakarta',h:'Line-up',l:'Kelelawar Malam, Negatifa, Bodies Indoors, Dottland, Ordinari, Pure Wrath'},
+  {d:'Okt',y:'2026',t:'Dynamite',v:'Rossi Fatmawati',h:'Aftermovie',l:'Stage dive, moshing, sing-along. "It was a truly unforgettable hardcore show for us." Alex Money'}
+];
+document.getElementById('gigs').innerHTML=gigs.map(g=>`<li class="gig"><div class="disp dt">${esc(g.d)}<small class="lab">${esc(g.y)}</small></div><div><h3>${esc(g.t)}</h3><div class="v">${esc(g.v)}</div></div><div class="lu"><b class="lab">${esc(g.h)}</b>${esc(g.l)}</div></li>`).join('');
+
+/* contact composer */
+const form=document.getElementById('form'),out=document.getElementById('out'),salin=document.getElementById('salin');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=form.nama.value.trim();
+  if(!n){out.textContent='Isi nama atau nama band dulu.';out.classList.add('on');salin.hidden=true;form.nama.focus();return}
+  const lk=form.link.value.trim(),ps=form.pesan.value.trim();
+  out.textContent=`Halo Potential!\n\nNama: ${n}\nKeperluan: ${form.tipe.value}${lk?'\nLink: '+lk:''}${ps?'\n\n'+ps:''}\n\nKirim ke: potentialclub88@gmail.com`;
+  out.classList.add('on');salin.hidden=false;salin.textContent='Salin';
+});
+salin.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(out.textContent);salin.textContent='Tersalin'}
+  catch(err){salin.textContent='Salin manual dari kotak'}
+});
+}
+</script>
+</body>
+</html>
